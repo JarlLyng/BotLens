@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block GPTBot without blocking Googlebot | BotLens</title>
+
+  <meta name="description" content="How to keep AI training crawlers like GPTBot and ClaudeBot out with robots.txt while Googlebot and AI search crawlers keep access, and the one rule that trips most sites up.">
+  <meta name="author" content="IAMJARL">
+  <link rel="canonical" href="https://botlens.iamjarl.com/guides/block-gptbot/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://botlens.iamjarl.com/guides/block-gptbot/">
+  <meta property="og:title" content="Block GPTBot without blocking Googlebot">
+  <meta property="og:description" content="Keep AI training crawlers out with robots.txt while search crawlers keep access, and the rule that trips most sites up.">
+  <meta property="og:image" content="https://botlens.iamjarl.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="BotLens">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Block GPTBot without blocking Googlebot">
+  <meta name="twitter:description" content="Keep AI training crawlers out with robots.txt while search crawlers keep access, and the rule that trips most sites up.">
+  <meta name="twitter:image" content="https://botlens.iamjarl.com/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/assets/iamjarl-design@v1.39.0/dist/fonts/outfit.css"
+    integrity="sha384-MGSo93TMHJh0DWgN8ATz7baWDHgQkUP+hg2sd2oc/iZsOHaxbc03sVxCSpwCBaf8">
+  <link rel="stylesheet" href="/assets/iamjarl-design@v1.39.0/dist/identity/botlens.css"
+    integrity="sha384-UDJ8nv3Oal47tTmjGXjgMWgmGJKTOER6ai9TQtzsZjajupW5Q0KlT6rggfhZ+tg4">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://umami-iamjarl.vercel.app/script.js" data-website-id="492feeb5-deb8-4013-b0e1-fc42eb4830de"></script>
+  <script type="module"
+    src="/assets/iamjarl-design@v1.39.0/dist/components/ij-footer.js"
+    integrity="sha384-rawVdMX0aPhRTa+L7Kl9TMC7A7rmVjML5wLisQfJUvc2NOQiTa0NDNhe1FrxCMfm"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Block GPTBot without blocking Googlebot",
+    "description": "How to keep AI training crawlers out with robots.txt while search crawlers keep access, and the rule that trips most sites up.",
+    "url": "https://botlens.iamjarl.com/guides/block-gptbot/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Organization", "name": "IAMJARL", "url": "https://iamjarl.com" },
+    "publisher": { "@type": "Organization", "name": "IAMJARL", "url": "https://iamjarl.com" },
+    "isPartOf": { "@type": "WebSite", "name": "BotLens", "url": "https://botlens.iamjarl.com/" },
+    "about": ["robots.txt", "GPTBot", "Googlebot", "Google-Extended", "ClaudeBot"]
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Primary">
+    <div class="nav-content">
+      <a href="/" class="logo">
+        <img src="/icons/icon32.png" srcset="/icons/icon64.png 2x" alt="BotLens" width="32" height="32">
+        <span>BotLens</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#try" class="nav-author">Check a site</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="guide">
+    <article>
+      <header class="guide-header">
+        <p class="guide-eyebrow">Guide</p>
+        <h1>Block GPTBot without blocking Googlebot</h1>
+        <p class="guide-lead">robots.txt can keep AI training crawlers out while Google Search and AI search engines keep crawling your site. Each crawler reads the rules written for its own name, so the split takes a few lines. One rule about how those groups combine trips up most sites, and it is below.</p>
+        <p class="guide-meta">Checked against each company's documentation on 4 December 2026.</p>
+      </header>
+
+      <section aria-labelledby="short">
+        <h2 id="short">The short version</h2>
+        <p>Put this in <code>/robots.txt</code> at the root of your site:</p>
+        <pre><code>User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /</code></pre>
+        <p>GPTBot has a group with its own name, so it follows that group and stays out. Googlebot has no group of its own, so it follows the <code>*</code> group and crawls as before. The same works for any crawler you name.</p>
+      </section>
+
+      <section aria-labelledby="training">
+        <h2 id="training">Training is not search</h2>
+        <p>The companies behind the large models run separate crawlers for training and for search, and each one obeys only its own name in robots.txt. Blocking the training crawler does not take you out of their search results.</p>
+        <div class="guide-table-wrap">
+          <table>
+            <caption>robots.txt names by purpose</caption>
+            <thead>
+              <tr><th scope="col">Company</th><th scope="col">Training</th><th scope="col">Search</th><th scope="col">Fetches for a user</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">OpenAI</th><td><code>GPTBot</code></td><td><code>OAI-SearchBot</code></td><td><code>ChatGPT-User</code></td></tr>
+              <tr><th scope="row">Anthropic</th><td><code>ClaudeBot</code></td><td><code>Claude-SearchBot</code></td><td><code>Claude-User</code></td></tr>
+              <tr><th scope="row">Google</th><td><code>Google-Extended</code></td><td><code>Googlebot</code></td><td>not covered here</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>OpenAI</strong> says each of its settings is independent. A site can allow <code>OAI-SearchBot</code> to appear in ChatGPT search while disallowing <code>GPTBot</code> to keep its content out of training. Because <code>ChatGPT-User</code> acts on a person's request, OpenAI says robots.txt rules may not apply to it.</li>
+          <li><strong>Anthropic</strong> says disallowing <code>ClaudeBot</code> excludes a site's future content from training, while <code>Claude-SearchBot</code> and <code>Claude-User</code> control search indexing and fetches a user asks for.</li>
+          <li><strong>Google</strong> runs no separate Google-Extended crawler. <code>Google-Extended</code> is a name for robots.txt that tells Google not to use pages for training its generative models, or for grounding outside Search. Google says it has no effect on whether a site appears in Google Search or how it ranks. AI Overviews and AI Mode are part of Search. For whether your content grounds them, Google points to a separate control in Search Console.</li>
+        </ul>
+        <p>So the version that blocks training at all three and leaves search alone names the three training crawlers:</p>
+        <pre><code>User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /</code></pre>
+        <p>Several <code>User-agent</code> lines in a row share one group, so the three names above share one <code>Disallow</code>.</p>
+      </section>
+
+      <section aria-labelledby="trap">
+        <h2 id="trap">The trap: a named group replaces the * group</h2>
+        <p>A crawler that finds a group with its own name follows that group <em>only</em>. It does not add the rules from the <code>*</code> group. The robots.txt standard, <a href="https://www.rfc-editor.org/rfc/rfc9309#section-2.2.1" rel="noopener">RFC 9309</a>, says a crawler uses the <code>*</code> group only when no group matches its name.</p>
+        <p>That is harmless when the named group blocks everything. It bites when a site adds a group to be friendly to one crawler:</p>
+        <pre><code>User-agent: *
+Disallow: /admin/
+
+User-agent: Googlebot
+Allow: /</code></pre>
+        <p>Here Googlebot may now crawl <code>/admin/</code>, because its own group never mentions it. Every restriction in the <code>*</code> group has to be repeated in each named group:</p>
+        <pre><code>User-agent: *
+Disallow: /admin/
+
+User-agent: Googlebot
+Disallow: /admin/</code></pre>
+        <p>A few more rules from the same standard decide the cases in between:</p>
+        <ul>
+          <li><strong>Names are matched without regard to case.</strong> <code>gptbot</code> and <code>GPTBot</code> are the same group.</li>
+          <li><strong>Groups for the same name are combined.</strong> Two <code>User-agent: GPTBot</code> groups in one file act as one.</li>
+          <li><strong>The longest matching path wins.</strong> <code>Allow: /docs/public/</code> beats <code>Disallow: /docs/</code> for pages under <code>/docs/public/</code>.</li>
+          <li><strong>On a tie, Allow wins.</strong> Equally long <code>Allow</code> and <code>Disallow</code> rules for the same path allow it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">What robots.txt does not do</h2>
+        <ul>
+          <li><strong>It is a request, not a lock.</strong> RFC 9309 says the rules are not a form of access authorization, and that listing a path makes it public. Protect private pages with a login.</li>
+          <li><strong>It takes effect on the next fetch.</strong> The standard tells crawlers not to rely on a cached robots.txt for more than 24 hours, and OpenAI says changes for search can take about 24 hours.</li>
+          <li><strong>It looks forward.</strong> Disallowing a training crawler covers what it crawls from now on.</li>
+          <li><strong>It covers your copy only.</strong> Google notes that content republished on sites that have not opted out can still be used, and that your site can still be mentioned when others link to it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="check">
+        <h2 id="check">Check what your file actually does</h2>
+        <p>Rules that read fine can still do something else, usually because of the trap above. BotLens parses your robots.txt the way RFC 9309 describes and lists every AI crawler it blocks, including the ones that fall back to <code>*</code>, and the ones exempted from it.</p>
+        <p class="guide-cta"><a href="/#try" class="btn-primary" data-umami-event="demo-link" data-umami-event-placement="guide">Check a site</a></p>
+      </section>
+
+      <section aria-labelledby="sources" class="guide-sources">
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc9309" rel="noopener">RFC 9309, Robots Exclusion Protocol</a> (IETF, 2022)</li>
+          <li><a href="https://developers.openai.com/api/docs/bots" rel="noopener">Overview of OpenAI Crawlers</a> (OpenAI)</li>
+          <li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" rel="noopener">Does Anthropic crawl data from the web, and how can site owners block the crawler?</a> (Anthropic)</li>
+          <li><a href="https://developers.google.com/crawling/docs/google-extended" rel="noopener">How the Google-Extended product token works</a> (Google, updated 24 November 2026)</li>
+          <li><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers" rel="noopener">Google's common crawlers and user agents</a> (Google)</li>
+        </ul>
+        <p>Related: <a href="/guides/llms-txt/">llms.txt: what it is, and who reads it</a></p>
+      </section>
+    </article>
+  </main>
+
+  <ij-footer app="botlens" layout="columns" tagline="Can AI read your website?">
+      <a data-umami-event="store-click" data-umami-event-store="chrome-web-store" data-umami-event-placement="footer" data-umami-event-locale="en" slot="links" href="https://chromewebstore.google.com/detail/botlens/lpopnolnbpkmealenachikdfkfeaoecl">Chrome Web Store</a>
+      <a slot="links" href="https://github.com/JarlLyng/BotLens">GitHub</a>
+      <a slot="links" href="/">Home</a>
+      <a slot="links" href="mailto:support@iamjarl.com">Support</a>
+
+      <!-- Cross-links pasted verbatim from dist/footers/botlens.html so they are in the
+           served HTML for crawlers that do not run JS. Regenerate, do not hand-edit. -->
+      <!-- IAMJARL cross-links for BotLens: generated, do not edit -->
+      <!-- design system v1.39.0, registry updated 2026-11-25 -->
+      <!-- Paste inside <ij-footer app="botlens">. Rebuild to refresh. -->
+      <a slot="cross-links" href="https://pagelens.iamjarl.com">PageLens</a>
+      <a slot="cross-links" href="https://edwell.iamjarl.com">Edwell</a>
+      <a slot="cross-links" href="https://trimrpix.iamjarl.com">TrimrPix</a>
+      <a slot="cross-links" href="https://madebyhuman.iamjarl.com">Made by Human</a>
+      <a slot="cross-links" href="https://iamjarl.com">All projects</a>
+
+      <p slot="fineprint">&copy; 2026 BotLens &middot; Built by iamjarl</p>
+  </ij-footer>
+</body>
+</html>
