@@ -98,8 +98,11 @@ const AI_BOTS = [
   'youbot', 'mistralai-user', 'duckassistbot'
 ];
 
+// Policy token for the shared AI-training preference (#79). Not a crawler name.
+const TRAINING_POLICY_TOKEN = '__usage_ai-training';
+
 function parseRobotsTxt(content, currentPath) {
-  if (!content) return { exists: false, blockedBots: [], blockedAll: false, allowedBots: [] };
+  if (!content) return { exists: false, blockedBots: [], blockedAll: false, allowedBots: [], trainingPreference: 'none' };
 
   const lines = content.split('\n');
   // Each group: { agents: [], rules: [{ type: 'allow'|'disallow', path }] }
@@ -140,11 +143,11 @@ function parseRobotsTxt(content, currentPath) {
     return applicable.flatMap(g => g.rules);
   }
 
-  // For a given agent, determine whether currentPath is blocked.
+  // Whether a set of rules disallows currentPath.
   // Robots spec: longest matching path wins; Allow overrides Disallow at equal length.
-  function isBlockedFor(agent) {
+  function disallows(rules) {
     let best = null; // { type, length }
-    for (const rule of rulesFor(agent)) {
+    for (const rule of rules) {
       if (!rule.path) continue; // Empty disallow = allow all
       if (!pathMatches(currentPath, rule.path)) continue;
       const len = rule.path.length;
@@ -155,13 +158,25 @@ function parseRobotsTxt(content, currentPath) {
     return best ? best.type === 'disallow' : false;
   }
 
+  const isBlockedFor = agent => disallows(rulesFor(agent));
+
+  // The shared AI-training preference (#79, draft-kelley-aipref-training-
+  // preference-signal): a group for the policy token __usage_ai-training states
+  // a preference about AI training for the path, Disallow against and Allow in
+  // favour. Unlike a crawler it never falls back to `*`: with no group for the
+  // token, no preference has been expressed. It is not a crawler, so it is
+  // reported and never counted among blocked bots.
+  const trainingGroups = groups.filter(g => g.agents.includes(TRAINING_POLICY_TOKEN));
+  const trainingPreference = !trainingGroups.length ? 'none'
+    : disallows(trainingGroups.flatMap(g => g.rules)) ? 'against' : 'in-favour';
+
   const blockedBots = AI_BOTS.filter(isBlockedFor);
   // `*` blocking is not enough for "all": a bot with its own Allow group is exempt.
   const starBlocked = isBlockedFor('*');
   const allowedBots = starBlocked ? AI_BOTS.filter(b => !blockedBots.includes(b)) : [];
   const blockedAll = starBlocked && allowedBots.length === 0;
 
-  return { exists: true, blockedBots, blockedAll, allowedBots, groups };
+  return { exists: true, blockedBots, blockedAll, allowedBots, trainingPreference, groups };
 }
 
 function pathMatches(currentPath, pattern) {
@@ -329,6 +344,11 @@ function buildBreakdown(pageData, robotsRules, signals) {
     robotsRows.push({ label: 'Allowed despite *', value: robotsRules.allowedBots.join(', ') });
   }
   const directives = Object.keys(meta).sort().map(k => `${k}: ${meta[k]}`);
+  const training = {
+    against: 'Against, for this page (__usage_ai-training)',
+    'in-favour': 'In favour, for this page (__usage_ai-training)',
+  }[robotsRules.trainingPreference];
+  robotsRows.push({ label: 'AI training preference', value: training || 'Not stated' });
   robotsRows.push({ label: 'Meta directives', value: list(directives) });
 
   const h = semantic.headings || {};

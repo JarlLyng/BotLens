@@ -470,3 +470,59 @@ describe('content provenance', () => {
     assert.equal(score({ generators: ['x'], images: images({ checked: 1, sourceTypes: { trainedAlgorithmicMedia: 1 } }) }), 100);
   });
 });
+
+// #79: the shared AI-training preference, draft-kelley-aipref-training-preference-signal-01.
+describe('AI training preference (__usage_ai-training)', () => {
+  const pref = (txt, path = '/') => parse(txt, path).trainingPreference;
+
+  test("the draft's own example: against for the site, in favour for /press-kit/", () => {
+    const txt = 'User-Agent: __usage_ai-training\nDisallow: /\nAllow: /press-kit/';
+    assert.equal(pref(txt, '/'), 'against');
+    assert.equal(pref(txt, '/blog/post'), 'against');
+    assert.equal(pref(txt, '/press-kit/logo.png'), 'in-favour');
+  });
+
+  test('with no group for the token, no preference is stated, whatever * says', () => {
+    assert.equal(pref('User-agent: *\nDisallow: /'), 'none');
+    assert.equal(pref('User-agent: GPTBot\nDisallow: /'), 'none');
+    assert.equal(pref(null), 'none');
+  });
+
+  test('the token is matched without regard to case, and only exactly', () => {
+    assert.equal(pref('User-agent: __USAGE_AI-TRAINING\nDisallow: /'), 'against');
+    assert.equal(pref('User-agent: usage_ai-training\nDisallow: /'), 'none');
+  });
+
+  test('it is not a crawler: never counted as a blocked bot', () => {
+    const r = parse('User-agent: __usage_ai-training\nDisallow: /');
+    assert.deepEqual(r.blockedBots, []);
+    assert.equal(r.blockedAll, false);
+  });
+
+  test('it is independent of the crawler rules', () => {
+    const r = parse('User-agent: *\nDisallow: /\n\nUser-agent: __usage_ai-training\nAllow: /');
+    assert.equal(r.blockedAll, true, 'crawlers are still blocked by *');
+    assert.equal(r.trainingPreference, 'in-favour');
+  });
+
+  test('it can share a group with a crawler name', () => {
+    const r = parse('User-agent: GPTBot\nUser-agent: __usage_ai-training\nDisallow: /');
+    assert.deepEqual(r.blockedBots, ['gptbot']);
+    assert.equal(r.trainingPreference, 'against');
+  });
+
+  test('it changes neither the score nor the robots row, and the Details panel shows it', () => {
+    const page = { metaTags: {}, domSize: 1, rawHtml: '', rawHtmlOk: false, rawHtmlIsHtml: true,
+      semantic: { headings: { h1: 1 }, semanticTags: 4, imageAltRatio: 1, imageCount: 0,
+                  hasStructuredData: true, hasLangAttr: true } };
+    const rules = P.parseRobotsTxt('User-agent: __usage_ai-training\nDisallow: /', '/');
+    const signals = plain(P.calculateEnhancedSignals(page, rules));
+    assert.equal(signals.score, 100);
+    assert.equal(signals.robots.value, 'Bots and AI crawlers allowed');
+    const row = plain(P.buildBreakdown(page, rules, signals))[0].rows.find(r => r.label === 'AI training preference');
+    assert.equal(row.value, 'Against, for this page (__usage_ai-training)');
+    const none = P.parseRobotsTxt('User-agent: *\nAllow: /', '/');
+    assert.equal(plain(P.buildBreakdown(page, none, P.calculateEnhancedSignals(page, none)))[0]
+      .rows.find(r => r.label === 'AI training preference').value, 'Not stated');
+  });
+});

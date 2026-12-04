@@ -87,6 +87,10 @@ bug reports, feature requests, and general (public-safe) marketing tasks.
   served vs rendered HTML sizes, plus a "Site files" section: the sitemap (from robots.txt or
   `/sitemap.xml`, same-origin only, XML-validated) and whether `/llms.txt` and
   `/llms-full.txt` exist. Reported only, not scored (#1, #19).
+- The panel's robots.txt section also shows the AI-training preference from the shared
+  `__usage_ai-training` policy token (draft-kelley-aipref-training-preference-signal): against,
+  in favour or not stated, never inferred from `*`. Reported only, not scored, not a crawler.
+  On `main`, ships in the next release (#79).
 - A "Content provenance" section in the panel: `<meta name="generator">`, schema.org
   `digitalSourceType` anywhere in JSON-LD, and the IPTC DigitalSourceType in the first 256 KB of
   up to 10 same-origin images. `trainedAlgorithmicMedia` and its composite are marked
