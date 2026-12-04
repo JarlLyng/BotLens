@@ -1,6 +1,6 @@
 {
   "name": "botlens",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Analyze if a website is readable by AI",
   "private": true,
   "scripts": {
