@@ -85,14 +85,17 @@ body {
 @media (max-width: 768px) {
   .nav-links { gap: var(--ij-spacing-md); }
   .nav-links .nav-author { display: none; }
-  .navbar .btn-primary {
+  .navbar .btn-primary,
+  .nav-links a[slot="cta"] {
     white-space: nowrap;
     padding: var(--ij-spacing-sm) var(--ij-spacing-md);
   }
 }
 
-/* Buttons */
-.btn-primary {
+/* Buttons. The nav's store link is the design system's pasted fragment
+   (`a[slot="cta"]`, #52), styled here as the button it replaced. */
+.btn-primary,
+.nav-links a[slot="cta"] {
   background: var(--ij-color-primary);
   color: var(--ij-color-on-primary);
   text-decoration: none;
@@ -107,7 +110,8 @@ body {
   font-size: var(--ij-font-size-base);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.nav-links a[slot="cta"]:hover {
   background: var(--ij-color-primary-hover);
   box-shadow: var(--ij-shadow-md);
   transform: translateY(-1px);
@@ -195,13 +199,18 @@ body {
 
 @media (max-width: 768px) {
   .hero-try:not([hidden]) { display: block; }
-  .hero-try:not([hidden]) + .btn-hero { display: none; }
+  .hero-try:not([hidden]) + .ij-store { display: none; }
 }
 
 .free-label {
   color: var(--ij-color-text-tertiary);
   font-size: var(--ij-font-size-sm);
 }
+
+/* Next to the store badge, which carries its facts line below it, the label
+   lines up with the badge rather than with the middle of badge and facts. */
+.hero-actions:has(.ij-store) { align-items: flex-start; }
+.hero-actions .ij-store ~ .free-label { line-height: 58px; }
 
 /* Extension Mockup */
 .extension-mockup {
@@ -502,6 +511,35 @@ body {
 }
 .install-card .btn-primary {
   align-self: flex-start;
+}
+
+/* Store button (#52): the design system's fragment, pasted from
+   dist/store/botlens.en*.html. These rules follow its kit.css, except the
+   badge's height: Google's smallest Chrome Web Store badge is 58 px. */
+.ij-store {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ij-spacing-sm);
+}
+.ij-store .ij-store-facts {
+  flex: none;
+  margin: 0;
+  font-size: var(--ij-font-size-sm);
+  color: var(--ij-color-text-secondary);
+}
+.ij-store-badge {
+  display: inline-block;
+  border-radius: var(--ij-radius-sm);
+}
+.ij-store-badge img {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+.ij-store-badge:focus-visible {
+  outline: var(--ij-focus-width) solid var(--ij-color-primary);
+  outline-offset: var(--ij-focus-offset);
 }
 
 /* FAQ */
