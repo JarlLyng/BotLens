@@ -27,6 +27,8 @@ GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, anthropic-ai, Google
 ## Documentation
 
 - [Homepage](https://botlens.iamjarl.com/): Overview, features, install instructions, FAQ
+- [Guide: Block GPTBot without blocking Googlebot](https://botlens.iamjarl.com/guides/block-gptbot/): robots.txt groups by crawler, training vs search crawlers at OpenAI, Anthropic and Google, with sources
+- [Guide: llms.txt, what it is and who reads it](https://botlens.iamjarl.com/guides/llms-txt/): The proposal, the format, and what Google and the crawlers' documentation say
 - [Privacy policy](https://botlens.iamjarl.com/privacy.html): What BotLens accesses and why
 - [Source code](https://github.com/JarlLyng/BotLens): MIT-licensed repository with issues and roadmap
 - [Full content](https://botlens.iamjarl.com/llms-full.txt): Extended AI-readable description

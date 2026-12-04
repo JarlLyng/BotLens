@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>llms.txt: what it is, and who reads it | BotLens</title>
+
+  <meta name="description" content="What the llms.txt proposal is, what goes in the file, what Google says about it, and what the crawler documentation of OpenAI, Anthropic and Google does and does not say.">
+  <meta name="author" content="IAMJARL">
+  <link rel="canonical" href="https://botlens.iamjarl.com/guides/llms-txt/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://botlens.iamjarl.com/guides/llms-txt/">
+  <meta property="og:title" content="llms.txt: what it is, and who reads it">
+  <meta property="og:description" content="What the proposal is, what goes in the file, and what Google and the AI crawlers' own documentation say about it.">
+  <meta property="og:image" content="https://botlens.iamjarl.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="BotLens">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="llms.txt: what it is, and who reads it">
+  <meta name="twitter:description" content="What the proposal is, what goes in the file, and what Google and the AI crawlers' own documentation say about it.">
+  <meta name="twitter:image" content="https://botlens.iamjarl.com/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/assets/iamjarl-design@v1.39.0/dist/fonts/outfit.css"
+    integrity="sha384-MGSo93TMHJh0DWgN8ATz7baWDHgQkUP+hg2sd2oc/iZsOHaxbc03sVxCSpwCBaf8">
+  <link rel="stylesheet" href="/assets/iamjarl-design@v1.39.0/dist/identity/botlens.css"
+    integrity="sha384-UDJ8nv3Oal47tTmjGXjgMWgmGJKTOER6ai9TQtzsZjajupW5Q0KlT6rggfhZ+tg4">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://umami-iamjarl.vercel.app/script.js" data-website-id="492feeb5-deb8-4013-b0e1-fc42eb4830de"></script>
+  <script type="module"
+    src="/assets/iamjarl-design@v1.39.0/dist/components/ij-footer.js"
+    integrity="sha384-rawVdMX0aPhRTa+L7Kl9TMC7A7rmVjML5wLisQfJUvc2NOQiTa0NDNhe1FrxCMfm"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "llms.txt: what it is, and who reads it",
+    "description": "What the llms.txt proposal is, what goes in the file, what Google says about it, and what the crawler documentation of OpenAI, Anthropic and Google does and does not say.",
+    "url": "https://botlens.iamjarl.com/guides/llms-txt/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Organization", "name": "IAMJARL", "url": "https://iamjarl.com" },
+    "publisher": { "@type": "Organization", "name": "IAMJARL", "url": "https://iamjarl.com" },
+    "isPartOf": { "@type": "WebSite", "name": "BotLens", "url": "https://botlens.iamjarl.com/" },
+    "about": ["llms.txt", "llms-full.txt", "Google Search", "AI crawlers"]
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Primary">
+    <div class="nav-content">
+      <a href="/" class="logo">
+        <img src="/icons/icon32.png" srcset="/icons/icon64.png 2x" alt="BotLens" width="32" height="32">
+        <span>BotLens</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#try" class="nav-author">Check a site</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="guide">
+    <article>
+      <header class="guide-header">
+        <p class="guide-eyebrow">Guide</p>
+        <h1>llms.txt: what it is, and who reads it</h1>
+        <p class="guide-lead">llms.txt is a short Markdown file that points AI agents to the parts of a site worth reading. It is a proposal, not a standard, and the claims about who reads it run ahead of what the companies involved have said. This page keeps to what can be checked.</p>
+        <p class="guide-meta">Checked against each source on 4 December 2026.</p>
+      </header>
+
+      <section aria-labelledby="what">
+        <h2 id="what">What the file is</h2>
+        <p>Jeremy Howard of Answer.AI proposed <code>/llms.txt</code> in September 2024. The proposal is now at version 2.1. Its case is that web pages are built for people, with navigation, ads and scripts around the content, and that an agent is better served by a concise summary and links to clean Markdown.</p>
+        <p>The file lives at the root of a site, or at a subpath such as <code>/docs/llms.txt</code>, where it covers the pages under that path. The proposal also suggests a Markdown copy of each page at the same address with <code>.md</code> added.</p>
+      </section>
+
+      <section aria-labelledby="format">
+        <h2 id="format">What goes in it</h2>
+        <p>The sections come in a fixed order, and only the first is required:</p>
+        <ol>
+          <li><strong>An H1</strong> with the name of the site or project.</li>
+          <li><strong>A blockquote</strong> with a short summary.</li>
+          <li><strong>Optional paragraphs or lists</strong> with more detail.</li>
+          <li><strong>Sections under H2 headings</strong>, each a list of links with an optional note.</li>
+        </ol>
+        <pre><code># Example Shop
+
+&gt; Handmade ceramics, shipped from Copenhagen. Prices in DKK.
+
+## Help
+
+- [Shipping](https://example.com/shipping.md): Countries and delivery times
+- [Returns](https://example.com/returns.md): 30 days, unused items</code></pre>
+        <p><strong>llms-full.txt</strong> is not part of the proposal. It is a convention some sites follow, putting the full text of their key pages in one file next to <code>llms.txt</code>.</p>
+      </section>
+
+      <section aria-labelledby="who">
+        <h2 id="who">Who reads it</h2>
+        <ul>
+          <li><strong>Google Search does not.</strong> Google's guide to its generative AI features says you don't need machine-readable files or AI text files to appear in Search, including its AI features, because Search itself doesn't use them. It adds that it is fine to keep one for other services that do.</li>
+          <li><strong>The AI companies' crawler documentation does not say.</strong> OpenAI's page on GPTBot and OAI-SearchBot, Anthropic's page on ClaudeBot and its other bots, and Google's pages on its crawlers describe control through robots.txt. None of them mentions llms.txt.</li>
+          <li><strong>Agents can, when asked to.</strong> The proposal describes coding agents that read a library's llms.txt to find its documentation, and AI labs publish llms.txt files for their own developer docs. That shows the file is useful to an agent pointed at it. It does not show that a crawler gathering training or search data looks for it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="should">
+        <h2 id="should">Should you add one?</h2>
+        <p>It costs little, and it does no harm. If agents or developers use your documentation, a good llms.txt can save them time. It will not change how your site does in Google Search, and it does not replace the things every crawler depends on: access in robots.txt, the content present in the HTML your server sends, and clear structure.</p>
+        <p>This site publishes both files, <a href="/llms.txt">llms.txt</a> and <a href="/llms-full.txt">llms-full.txt</a>, because it costs nothing.</p>
+      </section>
+
+      <section aria-labelledby="check">
+        <h2 id="check">What BotLens checks</h2>
+        <p>BotLens reports whether a site has <code>/llms.txt</code> and <code>/llms-full.txt</code>, and how large they are. A server that answers those paths with an HTML page, as many single-page apps do for every address, does not count. The files are reported and not scored, because no source says they change how a page is read.</p>
+        <p class="guide-cta"><a href="/#try" class="btn-primary" data-umami-event="demo-link" data-umami-event-placement="guide">Check a site</a></p>
+      </section>
+
+      <section aria-labelledby="sources" class="guide-sources">
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://llmstxt.org/" rel="noopener">The /llms.txt file, v2.1</a> (Jeremy Howard, Answer.AI)</li>
+          <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing for generative AI features on Google Search</a> (Google, updated 2 December 2026)</li>
+          <li><a href="https://developers.openai.com/api/docs/bots" rel="noopener">Overview of OpenAI Crawlers</a> (OpenAI)</li>
+          <li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" rel="noopener">Does Anthropic crawl data from the web, and how can site owners block the crawler?</a> (Anthropic)</li>
+          <li><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers" rel="noopener">Google's common crawlers and user agents</a> (Google)</li>
+        </ul>
+        <p>Related: <a href="/guides/block-gptbot/">Block GPTBot without blocking Googlebot</a></p>
+      </section>
+    </article>
+  </main>
+
+  <ij-footer app="botlens" layout="columns" tagline="Can AI read your website?">
+      <a data-umami-event="store-click" data-umami-event-store="chrome-web-store" data-umami-event-placement="footer" data-umami-event-locale="en" slot="links" href="https://chromewebstore.google.com/detail/botlens/lpopnolnbpkmealenachikdfkfeaoecl">Chrome Web Store</a>
+      <a slot="links" href="https://github.com/JarlLyng/BotLens">GitHub</a>
+      <a slot="links" href="/">Home</a>
+      <a slot="links" href="mailto:support@iamjarl.com">Support</a>
+
+      <!-- Cross-links pasted verbatim from dist/footers/botlens.html so they are in the
+           served HTML for crawlers that do not run JS. Regenerate, do not hand-edit. -->
+      <!-- IAMJARL cross-links for BotLens: generated, do not edit -->
+      <!-- design system v1.39.0, registry updated 2026-11-25 -->
+      <!-- Paste inside <ij-footer app="botlens">. Rebuild to refresh. -->
+      <a slot="cross-links" href="https://pagelens.iamjarl.com">PageLens</a>
+      <a slot="cross-links" href="https://edwell.iamjarl.com">Edwell</a>
+      <a slot="cross-links" href="https://trimrpix.iamjarl.com">TrimrPix</a>
+      <a slot="cross-links" href="https://madebyhuman.iamjarl.com">Made by Human</a>
+      <a slot="cross-links" href="https://iamjarl.com">All projects</a>
+
+      <p slot="fineprint">&copy; 2026 BotLens &middot; Built by iamjarl</p>
+  </ij-footer>
+</body>
+</html>
