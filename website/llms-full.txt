@@ -33,7 +33,7 @@ BotLens fetches /robots.txt from the site's origin and parses it according to th
 - Comments and blank lines are ignored
 - Path case-sensitivity is preserved (only directive names are lowercased)
 
-For each of 20+ known AI user-agents, BotLens evaluates whether the current URL is blocked. The list of recognized agents includes: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, anthropic-ai, Google-Extended, GoogleOther, PerplexityBot, Perplexity-User, Applebot-Extended, Bytespider, Meta-ExternalAgent, Meta-ExternalFetcher, FacebookBot, CCBot, Amazonbot, cohere-ai, Diffbot, Omgilibot, ImagesiftBot, YouBot, MistralAI-User, DuckAssistBot.
+For each of 20+ known AI user-agents, BotLens evaluates whether the current URL is blocked. The recognized agents are GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, Claude-Web, anthropic-ai, Google-Extended, GoogleOther, PerplexityBot, Perplexity-User, Applebot-Extended, Bytespider, Meta-ExternalAgent, Meta-ExternalFetcher, FacebookBot, CCBot, Amazonbot, cohere-ai, Diffbot, Omgilibot, ImagesiftBot, YouBot, MistralAI-User, DuckAssistBot.
 
 ### Meta directive detection
 

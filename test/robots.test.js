@@ -85,6 +85,23 @@ describe('parseRobotsTxt', () => {
     assert.deepEqual(parse(txt, '/Private').blockedBots, ['gptbot']);
   });
 
+  // #78: Anthropic's search and user-fetch crawlers, by their current names.
+  test('Claude-SearchBot and Claude-User are recognized', () => {
+    assert.deepEqual(parse('User-agent: Claude-SearchBot\nDisallow: /').blockedBots, ['claude-searchbot']);
+    assert.deepEqual(parse('User-agent: Claude-User\nDisallow: /').blockedBots, ['claude-user']);
+  });
+
+  test('OAI-AdsBot is not counted as an AI crawler', () => {
+    const r = parse('User-agent: OAI-AdsBot\nDisallow: /');
+    assert.deepEqual(r.blockedBots, []);
+    assert.equal(r.blockedAll, false);
+  });
+
+  test('the older Anthropic names are still recognized', () => {
+    assert.deepEqual(parse('User-agent: anthropic-ai\nDisallow: /').blockedBots, ['anthropic-ai']);
+    assert.deepEqual(parse('User-agent: Claude-Web\nDisallow: /').blockedBots, ['claude-web']);
+  });
+
   // RFC 9309 §2.2.1: a crawler with no group of its own uses the `*` group (#41).
   test('a bot with no group of its own falls back to the * group', () => {
     const r = parse('User-agent: *\nDisallow: /\n\nUser-agent: GPTBot\nAllow: /');

@@ -82,9 +82,14 @@ function resetUI() {
 }
 
 // Known AI / LLM crawler user-agents (lowercase). Keep in sync with calculateEnhancedSignals.
+// Anthropic's current names are claudebot, claude-searchbot and claude-user (#78);
+// claude-web and anthropic-ai are older names that many robots.txt files still use.
+// OpenAI's oai-adsbot is left out on purpose: it only visits pages submitted as
+// ChatGPT ads and is not used for training or search, so blocking it says nothing
+// about whether AI can read a page, and counting it would cost points for that.
 const AI_BOTS = [
   'gptbot', 'oai-searchbot', 'chatgpt-user',
-  'claudebot', 'claude-web', 'anthropic-ai',
+  'claudebot', 'claude-searchbot', 'claude-user', 'claude-web', 'anthropic-ai',
   'google-extended', 'googleother',
   'ccbot', 'perplexitybot', 'perplexity-user',
   'applebot-extended', 'bytespider',

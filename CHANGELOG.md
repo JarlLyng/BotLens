@@ -4,6 +4,12 @@ All notable changes to BotLens are documented here. This project follows [Semant
 
 ## [Unreleased]
 
+### Added (merged, ships with the next release)
+- robots.txt checks now recognize Anthropic's `Claude-SearchBot` and `Claude-User`, which its
+  documentation lists for search and for fetches a user asks for. OpenAI's `OAI-AdsBot` is left
+  out on purpose: it only visits pages submitted as ChatGPT ads and is not used for training or
+  search ([#78](https://github.com/JarlLyng/BotLens/issues/78))
+
 ## [1.4.1] - 2026-10-08
 
 ### Changed

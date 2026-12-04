@@ -39,7 +39,7 @@ BotLens answers it by inspecting the technical signals that decide whether syste
 ### What it checks
 
 - **AI readability score:** 0 to 100. It starts at 100 and loses points in three categories: robots.txt and meta directives (up to 50), content structure, and JS rendering (up to 20).
-- **robots.txt:** multiple user-agent groups, Allow/Disallow precedence by longest match, `*` wildcards and `$` end-of-path anchors, checked against 24 AI user-agents such as `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended` and `Bytespider`.
+- **robots.txt:** multiple user-agent groups, Allow/Disallow precedence by longest match, `*` wildcards and `$` end-of-path anchors, checked against 26 AI user-agents such as `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended` and `Bytespider`.
 - **Meta directives:** `noindex`, `nofollow`, `none`, the `noai` and `noimageai` AI-training opt-outs, and bot-specific meta tags.
 - **Content structure:** heading hierarchy, HTML5 landmarks, image alt-text coverage, JSON-LD and its schema types, `<html lang>`, and Open Graph, Twitter Card and canonical tags.
 - **JS rendering:** compares the page's served HTML to the rendered DOM to catch SPA shells that give crawlers a near-empty page.
