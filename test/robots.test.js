@@ -91,6 +91,25 @@ describe('parseRobotsTxt', () => {
     assert.deepEqual(parse('User-agent: Claude-User\nDisallow: /').blockedBots, ['claude-user']);
   });
 
+  // #89: names documented by each company since the list was made.
+  test('newly documented AI crawlers are recognized', () => {
+    for (const [ua, name] of [
+      ['Google-CloudVertexBot', 'google-cloudvertexbot'],
+      ['Meta-WebIndexer', 'meta-webindexer'],
+      ['Amzn-SearchBot', 'amzn-searchbot'],
+      ['MistralAI-Index', 'mistralai-index'],
+      ['MistralAI-Training', 'mistralai-training'],
+      ['webzio-extended', 'webzio-extended'],
+    ]) {
+      assert.deepEqual(parse(`User-agent: ${ua}\nDisallow: /`).blockedBots, [name], ua);
+    }
+  });
+
+  test('older names that sites still block stay recognized', () => {
+    assert.deepEqual(parse('User-agent: FacebookBot\nDisallow: /').blockedBots, ['facebookbot']);
+    assert.deepEqual(parse('User-agent: omgilibot\nDisallow: /').blockedBots, ['omgilibot']);
+  });
+
   test('OAI-AdsBot is not counted as an AI crawler', () => {
     const r = parse('User-agent: OAI-AdsBot\nDisallow: /');
     assert.deepEqual(r.blockedBots, []);

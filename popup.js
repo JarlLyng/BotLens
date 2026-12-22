@@ -87,15 +87,21 @@ function resetUI() {
 // OpenAI's oai-adsbot is left out on purpose: it only visits pages submitted as
 // ChatGPT ads and is not used for training or search, so blocking it says nothing
 // about whether AI can read a page, and counting it would cost points for that.
+// Checked against each company's own crawler documentation on 2026-12-22 (#89).
+// facebookbot and omgilibot are no longer documented (Meta lists meta-webindexer,
+// Webz.io now uses webzio-extended for AI), but many robots.txt files still name
+// them. bytespider, cohere-ai, diffbot, imagesiftbot and youbot have no current
+// first-party page; they stay because sites block them by these names.
 const AI_BOTS = [
   'gptbot', 'oai-searchbot', 'chatgpt-user',
   'claudebot', 'claude-searchbot', 'claude-user', 'claude-web', 'anthropic-ai',
-  'google-extended', 'googleother',
+  'google-extended', 'googleother', 'google-cloudvertexbot',
   'ccbot', 'perplexitybot', 'perplexity-user',
   'applebot-extended', 'bytespider',
-  'meta-externalagent', 'meta-externalfetcher', 'facebookbot',
-  'amazonbot', 'cohere-ai', 'diffbot', 'omgilibot', 'imagesiftbot',
-  'youbot', 'mistralai-user', 'duckassistbot'
+  'meta-externalagent', 'meta-externalfetcher', 'meta-webindexer', 'facebookbot',
+  'amazonbot', 'amzn-searchbot', 'cohere-ai', 'diffbot',
+  'omgilibot', 'webzio-extended', 'imagesiftbot',
+  'youbot', 'mistralai-user', 'mistralai-index', 'mistralai-training', 'duckassistbot'
 ];
 
 // Policy token for the shared AI-training preference (#79). Not a crawler name.
