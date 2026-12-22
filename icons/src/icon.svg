@@ -1,0 +1,8 @@
+<!-- IAMJARL app icon for BotLens: generated from icons/botlens.svg, do not edit. v1.42.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="229.1" fill="#000000"/>
+  <circle cx="440" cy="440" r="244" fill="none" stroke="#D0FF00" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M613 613 L828 828" fill="none" stroke="#D0FF00" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="358" cy="440" r="46" fill="#D0FF00"/>
+  <circle cx="522" cy="440" r="46" fill="#D0FF00"/>
+</svg>
