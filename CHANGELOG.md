@@ -11,6 +11,12 @@ All notable changes to BotLens are documented here. This project follows [Semant
   draft requires, the `*` group never stands in for it. It is reported and not scored, and it
   is not counted as a crawler ([#79](https://github.com/JarlLyng/BotLens/issues/79))
 
+### Changed (ships with the next release)
+- A new icon, in the style of the other IAMJARL apps: a magnifier with two eyes, a lime line on
+  black. The old drawing turned to a smudge at 16 px in Chrome's toolbar. The extension now also
+  has a 32 px icon, and the 128 px one has the transparent padding Chrome asks for
+  ([#84](https://github.com/JarlLyng/BotLens/issues/84))
+
 ## [1.5.0] - 2026-12-04
 
 ### Added
