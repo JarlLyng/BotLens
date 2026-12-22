@@ -15,7 +15,7 @@ analytics; the extension itself sends nothing anywhere.
 - **Store:** [Chrome Web Store](https://chromewebstore.google.com/detail/botlens/lpopnolnbpkmealenachikdfkfeaoecl)
 - **License:** [MIT](LICENSE), open source.
 - **Price:** Free (no in-app purchases, no subscription, no ads)
-- **Status:** Live on the Chrome Web Store (v1.5.0)
+- **Status:** Live on the Chrome Web Store (v1.6.0)
 
 ## Boundaries: work only in this repo
 
@@ -89,8 +89,7 @@ bug reports, feature requests, and general (public-safe) marketing tasks.
   `/llms-full.txt` exist. Reported only, not scored (#1, #19).
 - The panel's robots.txt section also shows the AI-training preference from the shared
   `__usage_ai-training` policy token (draft-kelley-aipref-training-preference-signal): against,
-  in favour or not stated, never inferred from `*`. Reported only, not scored, not a crawler.
-  On `main`, ships in the next release (#79).
+  in favour or not stated, never inferred from `*`. Reported only, not scored, not a crawler (#79).
 - A "Content provenance" section in the panel: `<meta name="generator">`, schema.org
   `digitalSourceType` anywhere in JSON-LD, and the IPTC DigitalSourceType in the first 256 KB of
   up to 10 same-origin images. `trainedAlgorithmicMedia` and its composite are marked
