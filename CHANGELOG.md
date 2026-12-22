@@ -4,14 +4,16 @@ All notable changes to BotLens are documented here. This project follows [Semant
 
 ## [Unreleased]
 
-### Added (merged, ships with the next release)
+## [1.6.0] - 2026-12-22
+
+### Added
 - The Details panel shows the site's AI-training preference for the page, from the shared
   `User-agent: __usage_ai-training` policy token in robots.txt
   (draft-kelley-aipref-training-preference-signal): against, in favour, or not stated. As the
   draft requires, the `*` group never stands in for it. It is reported and not scored, and it
   is not counted as a crawler ([#79](https://github.com/JarlLyng/BotLens/issues/79))
 
-### Changed (ships with the next release)
+### Changed
 - A new icon, in the style of the other IAMJARL apps: a magnifier with two eyes, a lime line on
   black. The old drawing turned to a smudge at 16 px in Chrome's toolbar. The extension now also
   has a 32 px icon, and the 128 px one has the transparent padding Chrome asks for
