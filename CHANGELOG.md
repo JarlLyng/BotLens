@@ -4,6 +4,13 @@ All notable changes to BotLens are documented here. This project follows [Semant
 
 ## [Unreleased]
 
+### Added (merged, ships with the next release)
+- robots.txt checks recognize six more AI crawlers, each from its company's own documentation:
+  `Google-CloudVertexBot`, `Meta-WebIndexer`, `Amzn-SearchBot`, `MistralAI-Index`,
+  `MistralAI-Training` and `webzio-extended`. A site that blocks them now sees them counted
+  like the others. Older names that sites still block, such as `FacebookBot` and `omgilibot`,
+  stay recognized ([#89](https://github.com/JarlLyng/BotLens/issues/89))
+
 ## [1.6.0] - 2026-12-22
 
 ### Added
