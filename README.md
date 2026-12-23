@@ -1,4 +1,4 @@
-<img src="icons/icon128.png" alt="" width="80" height="80">
+<img src="icons/src/icon.svg" alt="" width="80" height="80">
 
 # BotLens
 
