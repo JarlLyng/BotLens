@@ -8,18 +8,20 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Build and deploy are separate jobs, as in GitHub's own Pages workflow. In one
+  # job, deploy-pages sometimes looked for the artifact a few seconds after the
+  # upload finished and found none ("Found 0 artifact(s)"); a separate job starts
+  # only once the upload is registered. Only the deploy job can write to Pages.
+  build:
+    permissions:
+      contents: read
+      pages: read   # configure-pages reads the site's Pages settings
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -45,6 +47,16 @@ jobs:
         with:
           path: './website'
 
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
