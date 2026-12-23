@@ -116,7 +116,7 @@ Google's guidance on using generative AI content is at https://developers.google
 
 The BotLens Chrome extension has no backend, no accounts, no analytics, and no data collection. All analysis runs inside the user's browser.
 
-The marketing website at botlens.iamjarl.com is separate: it uses Umami, a privacy-friendly self-hosted analytics tool, to count anonymous page views. Umami sets no cookies, collects no personal data, does no cross-site tracking, and respects Do Not Track / GPC signals.
+The marketing website at botlens.iamjarl.com is separate: it uses Umami, a privacy-friendly self-hosted analytics tool, to count visits and clicks on the store and demo links. Umami sets no cookies, stores no IP address, does no cross-site tracking, and sends nothing when the browser has Do Not Track turned on.
 
 Chrome extension permissions requested:
 
