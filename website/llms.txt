@@ -11,7 +11,7 @@
 - Publisher: IAMJARL
 - Repository: https://github.com/JarlLyng/BotLens
 - Homepage: https://botlens.iamjarl.com/
-- Privacy: The Chrome extension collects no data. All analysis runs locally in the browser. The marketing site at botlens.iamjarl.com uses privacy-friendly Umami analytics (no cookies, no personal data). Full policy: https://botlens.iamjarl.com/privacy.html
+- Privacy: The Chrome extension collects no data. All analysis runs locally in the browser. The marketing site at botlens.iamjarl.com uses privacy-friendly Umami analytics to count visits, without cookies and without storing IP addresses. It honours Do Not Track. Full policy: https://botlens.iamjarl.com/privacy.html
 
 ## What BotLens checks
 
